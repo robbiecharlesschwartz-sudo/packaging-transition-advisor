@@ -11,7 +11,7 @@
     <title>Packaging Transition Advisor</title>
     <script>
       try {
-        if (localStorage.getItem('pta-theme') === 'light') document.documentElement.classList.add('light');
+        if (new URLSearchParams(location.search).get('theme') === 'light' || localStorage.getItem('pta-theme') === 'light') document.documentElement.classList.add('light');
       } catch {}
     </script>
   </head>
