@@ -108,11 +108,11 @@ export function App({ embed = false }: { embed?: boolean }) {
               <img src="/favicon.svg" alt="" className="h-6 w-6" />
               <div className="leading-tight">
                 <div className="text-[14px] font-semibold">Packaging Transition Advisor</div>
-                <div className="kicker normal-case tracking-normal">RAG research agent · cited · US-first</div>
+                <div className="kicker normal-case tracking-normal">RAG research agent | cited | US-first</div>
               </div>
             </div>
             <div className="ml-auto flex flex-wrap items-center gap-2 text-xs2 text-sub">
-              <span>Corpus last updated: <b className="text-ink">{dateLabel(meta?.corpus_updated ?? o?.corpus_updated ?? null)}</b>{meta ? ` · ${meta.documents_excluding_news} documents` : ''}</span>
+              <span>Corpus last updated: <b className="text-ink">{dateLabel(meta?.corpus_updated ?? o?.corpus_updated ?? null)}</b>{meta ? ` | ${meta.documents_excluding_news} documents` : ''}</span>
               {!embed && (
                 <div className="flex gap-1 rounded-[8px] border border-line bg-surface p-1" role="tablist" aria-label="Mode">
                   {(['replay', 'live'] as const).map((m) => (
@@ -126,7 +126,7 @@ export function App({ embed = false }: { embed?: boolean }) {
             </div>
           </div>
           <div className="kicker border-t border-line px-4 py-1 normal-case tracking-normal">
-            Research aid, not legal or financial advice · Estimates are order-of-magnitude · Every claim links to its source passage
+            Research aid, not legal or financial advice | Estimates are order-of-magnitude | Every claim links to its source passage
           </div>
         </header>
 
@@ -186,8 +186,8 @@ export function App({ embed = false }: { embed?: boolean }) {
                   <div style={{ minHeight: '90vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                     <div className="kicker">Sustainable packaging transition brief</div>
                     <h1 className="mt-3 text-[34px] font-semibold leading-tight">{o.profile?.company_description ?? o.question ?? o.workflow.name}</h1>
-                    <div className="mt-4 text-body">{o.profile ? `${o.profile.package_type ?? ''} · current material: ${o.profile.current_material ?? 'n/a'} · sales: ${(o.profile.sales_states ?? []).join(', ') || 'nationwide'}` : ''}</div>
-                    <div className="mt-8 text-sm2 text-sub">{o.workflow.name} · generated {dateLabel(o.generated_at)} · corpus updated {dateLabel(o.corpus_updated)}</div>
+                    <div className="mt-4 text-body">{o.profile ? `${o.profile.package_type ?? ''} | current material: ${o.profile.current_material ?? 'n/a'} | sales: ${(o.profile.sales_states ?? []).join(', ') || 'nationwide'}` : ''}</div>
+                    <div className="mt-8 text-sm2 text-sub">{o.workflow.name} | generated {dateLabel(o.generated_at)} | corpus updated {dateLabel(o.corpus_updated)}</div>
                     <div className="mt-2 text-sm2 text-sub">Research aid, not legal or financial advice. Estimates are order-of-magnitude.</div>
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export function App({ embed = false }: { embed?: boolean }) {
                 {tab === 'how' && (
                   <div className="space-y-3">
                     <div className="card p-4 text-sm2">
-                      <b>The loop:</b> question → search reference documents → relevant passages → cited summary report. Each box below is a real, logged step of this run (Cloudflare Workflows). Click one to see its actual inputs and outputs.
+                      <b>The loop:</b> question -> search reference documents -> relevant passages -> cited summary report. Each box below is a real, logged step of this run (Cloudflare Workflows). Click one to see its actual inputs and outputs.
                     </div>
                     <WorkflowGraph steps={run!.steps} needs={needs} />
                   </div>

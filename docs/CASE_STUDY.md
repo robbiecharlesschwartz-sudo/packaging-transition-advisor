@@ -11,14 +11,14 @@ A client asks: *"What happens if we move our packaging to a sustainable alternat
 A research agent over a curated, dated library of ~110 public documents (statutes, agency pages, city recycling lists, producer fee schedules, SEC filings, official trade price statistics, open-access research). It answers only from those documents, and if they leave a gap, it flags it rather than speculating.
 
 ```
-question  →  search the documents  →  keep the relevant passages  →  cited report (+ "what we could not answer")
+question  ->  search the documents  ->  keep the relevant passages  ->  cited report (+ "what we could not answer")
 ```
 
 Three layers sit on that loop:
 
-1. **Cost calculator** — deterministic code; every input (price per kg, fee per lb, density, container weight) quotes a corpus passage, and the build fails if a quote cannot be found.
-2. **Sourcing search** — suppliers and US plant locations from SEC filings, ranked by material match and distance to the client's sales states.
-3. **Verification** — code checks that every number appears in a cited passage, then a second model pass fact-checks each claim; unsupported claims are removed and listed.
+1. **Cost calculator**: deterministic code; every input (price per kg, fee per lb, density, container weight) quotes a corpus passage, and the build fails if a quote cannot be found.
+2. **Sourcing search**: suppliers and US plant locations from SEC filings, ranked by material match and distance to the client's sales states.
+3. **Verification**: code checks that every number appears in a cited passage, then a second model pass fact-checks each claim; unsupported claims are removed and listed.
 
 ## 3. How it works
 
@@ -50,11 +50,11 @@ Same model, same three client profiles; the baseline has no documents ([eval/res
 
 | | Baseline (no retrieval) | This system |
 |---|---|---|
-| **Maine's packaging law** | "Maine (LD 1535)" | 38 M.R.S. §2146 (PL 2021 c. 455), cited to the statute text |
+| **Maine's packaging law** | "Maine (LD 1535)" | 38 M.R.S. sec. 2146 (PL 2021 c. 455), cited to the statute text |
 | **Maryland** | "Maryland (HB 980)" | SB 901 (2025), cited to the bill |
 | **Washington** | Lists the recycled-content law (SB 5022) as its packaging law | Recycling Reform Act (SB 5284): statewide curbside services begin 2030, cited to Ecology |
-| **Oregon fees** | "Uncoated paper mailers will incur significantly lower PRO fees" | The actual 2025 schedule: PE film 55¢/lb, kraft paper 4¢/lb, plastic laminates 114¢/lb, cited to CAA's annual report pp. 59–60 |
-| **Costs** | "Current multilayer laminate: $0.080–$0.095 per unit" (no source) | $0.099–$0.109 per unit, every input cited (US import unit values for the material, Oregon fee, the client's own weight) and labelled Low/Medium confidence |
+| **Oregon fees** | "Uncoated paper mailers will incur significantly lower PRO fees" | The actual 2025 schedule: PE film 55 cents/lb, kraft paper 4 cents/lb, plastic laminates 114 cents/lb, cited to CAA's annual report pp. 59-60 |
+| **Costs** | "Current multilayer laminate: $0.080-$0.095 per unit" (no source) | $0.099-$0.109 per unit, every input cited (US import unit values for the material, Oregon fee, the client's own weight) and labeled Low/Medium confidence |
 | **Recycling claims** | "Recycling rates for plastic films remain under 10%", ">70% recovery" (no source) | City program lists: Houston and Denver exclude film and plastic bags from curbside carts, cited |
 | **What it doesn't know** | Never says | A gaps section per brief (e.g. "Colorado's fee schedule is in effect but not public", "no cited freight cost per kg") |
 
