@@ -158,7 +158,7 @@ export function App({ embed = false }: { embed?: boolean }) {
           <main className="min-w-0 space-y-3 p-3">
             {!panelOpen && <button className="no-print btn-ghost" onClick={() => setPanelOpen(true)}>Show {mode === 'live' ? 'profile form' : 'examples'}</button>}
             {error && <div className="card border-danger/40 p-3 text-sm2 text-danger" role="alert">{error}</div>}
-            {run && <div className="no-print card p-2"><ProgressStrip steps={run.steps} status={run.status} /></div>}
+            {run && <div className="no-print card px-3 py-3"><ProgressStrip steps={run.steps} status={run.status} /></div>}
             {!run && !error && (
               <div className="card p-6">
                 <h1 className="mb-2 text-h1 font-semibold">What happens if we move our packaging to a sustainable alternative?</h1>
