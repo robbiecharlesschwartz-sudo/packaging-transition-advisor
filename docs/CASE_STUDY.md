@@ -8,7 +8,7 @@ A client asks: *"What happens if we move our packaging to a sustainable alternat
 
 ## 2. The approach
 
-A research agent over a curated, dated library of ~110 public documents (statutes, agency pages, city recycling lists, producer fee schedules, SEC filings, official trade price statistics, open-access research). It answers only from those documents, cites every sentence, and says plainly when the documents do not cover something.
+A research agent over a curated, dated library of ~110 public documents (statutes, agency pages, city recycling lists, producer fee schedules, SEC filings, official trade price statistics, open-access research). It answers only from those documents, and if they leave a gap, it flags it rather than speculating.
 
 ```
 question  →  search the documents  →  keep the relevant passages  →  cited report (+ "what we could not answer")

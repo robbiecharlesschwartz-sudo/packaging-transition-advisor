@@ -9,10 +9,10 @@ A company asks: *"What happens if we move our packaging to a sustainable alterna
 This tool answers the way a careful analyst would:
 
 ```
-your question  →  search a library of dated public documents  →  pull out the relevant passages  →  write a short report where every sentence cites its passage
+your question  →  search a library of dated public documents  →  pull out the relevant passages  →  write a short report
 ```
 
-The library holds about 110 curated public sources: state packaging laws, the FTC Green Guides, city recycling program lists, open-access research papers, SEC filings, official trade price statistics, and producer fee schedules. Every sentence in the report links to the exact passage it came from (publisher, date, reliability tier). When the documents do not cover something, the report says so instead of guessing.
+The library holds about 110 curated public sources: state packaging laws, the FTC Green Guides, city recycling program lists, open-access research papers, SEC filings, official trade price statistics, and producer fee schedules. Every sentence in the report links to the exact passage it came from (publisher, date, reliability tier). If the documents leave a gap, the report flags it rather than speculating.
 
 On top of that loop: a **cost calculator** (deterministic code fed only by cited numbers), a **sourcing search** (suppliers and US plant locations from SEC filings), and a **verification pass** that removes any claim its cited passage does not support.
 

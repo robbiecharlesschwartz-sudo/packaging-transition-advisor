@@ -162,7 +162,7 @@ export function App({ embed = false }: { embed?: boolean }) {
             {!run && !error && (
               <div className="card p-6">
                 <h1 className="mb-2 text-h1 font-semibold">What happens if we move our packaging to a sustainable alternative?</h1>
-                <p className="text-sub">Ask a question or describe a package. The agent searches a curated, dated library of public documents (laws, agency data, recycling program lists, open-access research, SEC filings, price statistics), keeps the relevant passages, and writes a brief where every sentence is cited. When the documents do not cover something, it says so.</p>
+                <p className="text-sub">Ask a question or describe a package. The agent searches a curated, dated library of public documents (laws, agency data, recycling program lists, open-access research, SEC filings, price statistics), keeps the relevant passages, and writes a brief. If the documents leave a gap, it flags it rather than speculating.</p>
               </div>
             )}
 
