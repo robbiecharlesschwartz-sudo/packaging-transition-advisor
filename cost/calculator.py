@@ -54,7 +54,7 @@ def current_weight(profile: dict, key: str, catalog: dict) -> dict:
     if area and th and dens:
         cm = th["value"] / 10000 if th.get("unit") == "micron" else th["value"] / 10
         return {**_rng(round(area * cm * dens["low"], 3), round(area * cm * dens["high"], 3)),
-                "method": f"area {area:.0f} cm² ({how}) × thickness × density", "inputs": [dens["id"]]}
+                "method": f"area {area:.0f} sq cm ({how}) x thickness x density", "inputs": [dens["id"]]}
     cont = _input(catalog, _mat(catalog, key).get("container"))
     if cont and profile.get("package_type") in ("rigid bottle", "can", "jar"):
         return {**_rng(cont["low"], cont["high"]), "method": "average beverage-container weight (CalRecycle)",
@@ -76,13 +76,13 @@ def alt_weight(profile: dict, key: str, cur_key: str, cur: dict, catalog: dict) 
         if area and gram:
             m2 = area / 10000
             return {**_rng(round(m2 * gram["low"], 3), round(m2 * gram["high"], 3)),
-                    "method": f"area {area:.0f} cm² ({how}) × cited grammage range", "inputs": [gram["id"]]}
+                    "method": f"area {area:.0f} sq cm ({how}) x cited grammage range", "inputs": [gram["id"]]}
 
     ca, cc = _input(catalog, m.get("container")), _input(catalog, cm.get("container"))
     if has_cur and ca and cc:
         r = ca["low"] / cc["low"]
         return {**_rng(round(cur["low"] * r, 3), round(cur["high"] * r, 3)),
-                "method": f"current weight × average container-weight ratio {r:.2f} (CalRecycle)",
+                "method": f"current weight x average container-weight ratio {r:.2f} (CalRecycle)",
                 "inputs": [ca["id"], cc["id"]], "assumption": "ratio of average beverage containers, not same-size"}
 
     da, dc = _input(catalog, m.get("density")), _input(catalog, cm.get("density"))
@@ -90,7 +90,7 @@ def alt_weight(profile: dict, key: str, cur_key: str, cur: dict, catalog: dict) 
     if area and th and da:
         t = th["value"] / 10000 if th.get("unit") == "micron" else th["value"] / 10
         return {**_rng(round(area * t * da["low"], 3), round(area * t * da["high"], 3)),
-                "method": "same wall/film thickness × alternative density", "inputs": [da["id"]],
+                "method": "same wall/film thickness x alternative density", "inputs": [da["id"]],
                 "assumption": "same gauge as the current package"}
 
     same_family = (key in FLEX and cur_key in FLEX) or (key in {"pet", "rpet", "hdpe", "pp_rigid", "pla_rigid"}
@@ -99,7 +99,7 @@ def alt_weight(profile: dict, key: str, cur_key: str, cur: dict, catalog: dict) 
         if da and dc:
             lo, hi = da["low"] / dc["high"], da["high"] / dc["low"]
             return {**_rng(round(cur["low"] * lo, 3), round(cur["high"] * hi, 3)),
-                    "method": "current weight × density ratio", "inputs": [da["id"], dc["id"]],
+                    "method": "current weight x density ratio", "inputs": [da["id"], dc["id"]],
                     "assumption": "same gauge as the current package"}
         return {**_rng(cur["low"], cur["high"]), "method": "equal weight assumed", "inputs": [],
                 "assumption": "no cited gauge or density for one of the materials; equal weight assumed"}
