@@ -28,13 +28,14 @@ export function StateMap({ selected, cited }: { selected: string[]; cited: Law[]
         <ComposableMap projection="geoAlbersUsa" width={800} height={470} style={{ width: '100%', height: 'auto' }} aria-label="Map of US states colored by packaging EPR status">
           <Geographies geography={statesTopo as any}>
             {({ geographies }) =>
-              geographies.map((g) => {
+              // Draw selected states last so neighbors' borders don't cover their outline.
+              [...geographies].sort((a, b) => Number(selected.includes(NAME_TO_ABBR[a.properties.name as string])) - Number(selected.includes(NAME_TO_ABBR[b.properties.name as string]))).map((g) => {
                 const ab = NAME_TO_ABBR[g.properties.name as string];
                 if (!ab) return null;
                 const st = eprStatus(laws, ab);
                 const sel = selected.includes(ab);
                 const hasBan = laws.some((l) => l.state === ab && l.law_type !== 'epr');
-                const selStyle = sel ? { stroke: css('sub'), strokeWidth: 1.8, strokeDasharray: '3 2' } : {};
+                const selStyle = sel ? { stroke: css('ink'), strokeWidth: 1.5, strokeLinejoin: 'round' as const } : {};
                 return (
                   <Geography
                     key={g.rsmKey}
@@ -58,7 +59,7 @@ export function StateMap({ selected, cited }: { selected: string[]; cited: Law[]
           {Object.entries(STATUS_LABEL).map(([k, v]) => (
             <span key={k} className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: STATUS_COLOR[k] }} />{v}</span>
           ))}
-          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 border-2 border-dashed border-sub" />Selected sales state (dashed)</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border-2 border-ink" />Selected sales state</span>
         </div>
       </div>
       <div className="border border-line p-3 text-[12.5px]">
