@@ -67,7 +67,7 @@ export function Removed({ items }: { items?: Claim[] }) {
     <details className="mt-3 text-sm2 text-sub">
       <summary className="cursor-pointer select-none">{items.length} claim{items.length > 1 ? 's' : ''} removed by the evidence check</summary>
       <ul className="mt-2 space-y-1 pl-4">
-        {items.map((c, i) => <li key={i}><s>{c.text}</s> <span className="italic">— {c.note}</span></li>)}
+        {items.map((c, i) => <li key={i}><s>{c.text}</s> <span className="italic">- {c.note}</span></li>)}
       </ul>
     </details>
   );

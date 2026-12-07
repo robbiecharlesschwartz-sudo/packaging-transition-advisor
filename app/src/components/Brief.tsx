@@ -17,15 +17,15 @@ const PPI_LABELS: Record<string, string> = {
 function ProductPanel({ d }: { d: any }) {
   const f = d.facts;
   if (!f) return null;
-  const dims = f.dimensions ? [f.dimensions.l_cm && `${f.dimensions.l_cm} cm`, f.dimensions.w_cm && `${f.dimensions.w_cm} cm`, f.dimensions.h_cm && `${f.dimensions.h_cm} cm`].filter(Boolean).join(' × ') + (f.dimensions.volume_ml ? `${f.dimensions.l_cm ? ' · ' : ''}${f.dimensions.volume_ml} ml` : '') + (f.dimensions.gusset_cm ? ` · gusset ${f.dimensions.gusset_cm} cm` : '') : '';
-  const weight = f.unit_weight_g ? `${f.unit_weight_g} g (given)` : f.weight_estimate?.low != null ? `${f.weight_estimate.low.toFixed(1)}–${f.weight_estimate.high.toFixed(1)} g (estimated)` : '—';
+  const dims = f.dimensions ? [f.dimensions.l_cm && `${f.dimensions.l_cm} cm`, f.dimensions.w_cm && `${f.dimensions.w_cm} cm`, f.dimensions.h_cm && `${f.dimensions.h_cm} cm`].filter(Boolean).join(' x ') + (f.dimensions.volume_ml ? `${f.dimensions.l_cm ? ' | ' : ''}${f.dimensions.volume_ml} ml` : '') + (f.dimensions.gusset_cm ? ` | gusset ${f.dimensions.gusset_cm} cm` : '') : '';
+  const weight = f.unit_weight_g ? `${f.unit_weight_g} g (given)` : f.weight_estimate?.low != null ? `${f.weight_estimate.low.toFixed(1)}-${f.weight_estimate.high.toFixed(1)} g (estimated)` : '-';
   const rows: [string, string][] = [
-    ['Product', [f.product_category, f.company].filter(Boolean).join(' · ') || '—'],
-    ['Package', f.package_type ?? '—'],
-    ['Current material', `${f.current_material ?? '—'}${f.material_label && f.material_label !== f.current_material ? ` → modeled as ${f.material_label}` : ''}`],
-    ['Size', dims || '—'],
+    ['Product', [f.product_category, f.company].filter(Boolean).join(' | ') || '-'],
+    ['Package', f.package_type ?? '-'],
+    ['Current material', `${f.current_material ?? '-'}${f.material_label && f.material_label !== f.current_material ? ` -> modeled as ${f.material_label}` : ''}`],
+    ['Size', dims || '-'],
     ['Unit weight', weight],
-    ['Annual volume', f.annual_units ? `${Number(f.annual_units).toLocaleString('en-US')} units` : '—'],
+    ['Annual volume', f.annual_units ? `${Number(f.annual_units).toLocaleString('en-US')} units` : '-'],
     ['Sold in', (f.sales_states ?? []).join(', ') + ((f.other_markets ?? []).length ? ` + ${f.other_markets.join(', ')}` : '')],
   ];
   const k = d.keyed_on ?? {};
@@ -37,7 +37,7 @@ function ProductPanel({ d }: { d: any }) {
           {rows.flatMap(([a, b]) => [<dt key={`${a}-t`} className="text-sub">{a}</dt>, <dd key={`${a}-d`} className="font-medium">{b}</dd>])}
         </dl>
         {(f.components ?? []).length > 0 && <div className="mt-2 text-[12px] text-sub">Components: {f.components.map((c: any) => `${c.name}${c.material ? ` (${c.material})` : ''}`).join(', ')}</div>}
-        {d.current_cost?.total && <div className="mt-2 text-[12px]"><span className="text-sub">Current cost / unit (calculator): </span><span className="font-medium tabular">{range(d.current_cost.total)}</span>{d.current_cost.annual ? <span className="text-sub"> · {range(d.current_cost.annual, 0)} / yr</span> : null}</div>}
+        {d.current_cost?.total && <div className="mt-2 text-[12px]"><span className="text-sub">Current cost / unit (calculator): </span><span className="font-medium tabular">{range(d.current_cost.total)}</span>{d.current_cost.annual ? <span className="text-sub"> | {range(d.current_cost.annual, 0)} / yr</span> : null}</div>}
         {(d.missing ?? []).length > 0 && <div className="mt-2 text-[11.5px] text-warn">Not provided (limits some estimates): {d.missing.join(', ')}</div>}
       </div>
       <div className="space-y-3">
@@ -56,7 +56,7 @@ function ProductPanel({ d }: { d: any }) {
             <div className="label">Producer-fee category for the current material</div>
             <ul className="space-y-1 text-[12.5px]">
               {d.fee_categories.map((c: any, i: number) => (
-                <li key={i}><span className="font-medium">{c.state}</span> · {c.category}: <span className="tabular">{c.cents_per_lb[0] === c.cents_per_lb[1] ? c.cents_per_lb[0] : `${c.cents_per_lb[0]}–${c.cents_per_lb[1]}`} ¢/lb</span>{c.n ? <Cites ns={[c.n]} /> : null}</li>
+                <li key={i}><span className="font-medium">{c.state}</span> | {c.category}: <span className="tabular">{c.cents_per_lb[0] === c.cents_per_lb[1] ? c.cents_per_lb[0] : `${c.cents_per_lb[0]}-${c.cents_per_lb[1]}`} cents/lb</span>{c.n ? <Cites ns={[c.n]} /> : null}</li>
               ))}
             </ul>
           </div>
@@ -88,7 +88,7 @@ function SectionVisual({ s, o }: { s: Section; o: Output }) {
                       <td className="font-medium">{r.jurisdiction}</td>
                       <td>{String(r.epr_status ?? 'unknown').replace(/_/g, ' ')}</td>
                       <td>{(r.key_dates ?? []).map((k: any, j: number) => <div key={j}>{k.date}: {k.event}<Cites ns={k.cites} /></div>)}</td>
-                      {['recycled_content', 'bans', 'labeling'].map((f) => <td key={f}>{r[f]?.text || <span className="text-sub">—</span>}<Cites ns={r[f]?.cites} /></td>)}
+                      {['recycled_content', 'bans', 'labeling'].map((f) => <td key={f}>{r[f]?.text || <span className="text-sub">-</span>}<Cites ns={r[f]?.cites} /></td>)}
                     </tr>
                   ))}
                 </tbody>
@@ -184,10 +184,10 @@ export function SectionCard({ s, o, index }: { s: Section; o: Output; index: num
 export function KpiTiles({ o }: { o: Output }) {
   const k = o.kpis;
   const tiles = [
-    { label: 'Recommended alternative', value: k.recommended_alternative?.name ?? '—', sub: k.recommended_alternative ? `${k.recommended_alternative.fit} fit` : 'none rated Strong or Possible' },
-    { label: 'Cost change per unit', value: k.cost_change_per_unit ? range(k.cost_change_per_unit) : '—', sub: k.cost_change_per_unit ? `${k.cost_change_per_unit.alternative} vs current · ${k.cost_change_per_unit.confidence} confidence` : 'not estimated' },
+    { label: 'Recommended alternative', value: k.recommended_alternative?.name ?? '-', sub: k.recommended_alternative ? `${k.recommended_alternative.fit} fit` : 'none rated Strong or Possible' },
+    { label: 'Cost change per unit', value: k.cost_change_per_unit ? range(k.cost_change_per_unit) : '-', sub: k.cost_change_per_unit ? `${k.cost_change_per_unit.alternative} vs current | ${k.cost_change_per_unit.confidence} confidence` : 'not estimated' },
     { label: 'States with EPR fees in effect', value: k.states_with_fees.length ? k.states_with_fees.join(', ') : 'None', sub: 'among the selected sales states' },
-    { label: 'Evidence strength', value: k.evidence_strength.label, sub: `${k.evidence_strength.supported_share}% of claims verified · ${k.evidence_strength.primary_share}% primary sources`, meter: k.evidence_strength.supported_share },
+    { label: 'Evidence strength', value: k.evidence_strength.label, sub: `${k.evidence_strength.supported_share}% of claims verified | ${k.evidence_strength.primary_share}% primary sources`, meter: k.evidence_strength.supported_share },
   ];
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">

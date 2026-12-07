@@ -44,10 +44,10 @@ export function areaCm2(pt: string | undefined, dims: Record<string, number | un
   const L = d.l_cm, W = d.w_cm, H = d.h_cm, g = d.gusset_cm ?? 0, V = d.volume_ml;
   const t = pt ?? 'other';
   if ((t === 'flexible pouch/film' || t === 'mailer') && L && W)
-    return [2 * L * W + 2 * g * W, `2·L·W${g ? ' + 2·gusset·W' : ''} (two faces${g ? ', gusset' : ''}; seals ignored)`];
+    return [2 * L * W + 2 * g * W, `2*L*W${g ? ' + 2*gusset*W' : ''} (two faces${g ? ', gusset' : ''}; seals ignored)`];
   if ((t === 'corrugated box' || t === 'folding carton') && L && W && H)
     return [2 * (L * W + L * H + W * H), '2(LW + LH + WH) (closed box; flaps and overlaps ignored)'];
-  if (t === 'tray/clamshell' && L && W && H) return [2 * (L * W + 2 * H * (L + W)), 'clamshell = 2 × open tray (LW + 2H(L+W))'];
+  if (t === 'tray/clamshell' && L && W && H) return [2 * (L * W + 2 * H * (L + W)), 'clamshell = 2 x open tray (LW + 2H(L+W))'];
   if (['rigid bottle', 'jar', 'can', 'cup/lid'].includes(t)) {
     let r: number, h: number;
     if (W && H) { r = W / 2; h = H; }
@@ -56,12 +56,12 @@ export function areaCm2(pt: string | undefined, dims: Record<string, number | un
       r = Math.cbrt(V / (2 * Math.PI * ratio));
       h = ratio * 2 * r;
     } else return [null, 'needs volume or diameter and height'];
-    if (t === 'cup/lid') return [Math.PI * r * r + 2 * Math.PI * r * h, 'open cylinder (base + wall)' + (W ? '' : ' from volume, h = 1.2·d')];
+    if (t === 'cup/lid') return [Math.PI * r * r + 2 * Math.PI * r * h, 'open cylinder (base + wall)' + (W ? '' : ' from volume, h = 1.2*d')];
     return [2 * Math.PI * r * h + 2 * Math.PI * r * r, 'closed cylinder (wall + 2 ends)' + (W ? '' : ' from volume, h/d assumed')];
   }
-  if (t === 'label/sleeve' && L && W) return [L * W, 'L·W (single layer)'];
+  if (t === 'label/sleeve' && L && W) return [L * W, 'L*W (single layer)'];
   if (L && W && H) return [2 * (L * W + L * H + W * H), '2(LW + LH + WH)'];
-  if (L && W) return [2 * L * W, '2·L·W'];
+  if (L && W) return [2 * L * W, '2*L*W'];
   return [null, 'dimensions not given'];
 }
 
@@ -92,7 +92,7 @@ export function currentWeight(p: any, key: string, c: Catalog): Weight {
   if (area && p.thickness && dens) {
     const cm = thicknessCm(p.thickness);
     return { low: r3(area * cm * dens.low), high: r3(area * cm * dens.high),
-      method: `area ${area.toFixed(0)} cm² (${how}) × thickness × density`, inputs: [dens.id] };
+      method: `area ${area.toFixed(0)} sq cm (${how}) x thickness x density`, inputs: [dens.id] };
   }
   const cont = input(c, mat(c, key).container);
   if (cont && ['rigid bottle', 'can', 'jar'].includes(p.package_type))
@@ -109,26 +109,26 @@ export function altWeight(p: any, key: string, curKey: string, cur: Weight, c: C
     const gram = input(c, m.grammage);
     if (area && gram) {
       const m2 = area / 10000;
-      return { low: r3(m2 * gram.low), high: r3(m2 * gram.high), method: `area ${area.toFixed(0)} cm² (${how}) × cited grammage range`, inputs: [gram.id] };
+      return { low: r3(m2 * gram.low), high: r3(m2 * gram.high), method: `area ${area.toFixed(0)} sq cm (${how}) x cited grammage range`, inputs: [gram.id] };
     }
   }
   const ca = input(c, m.container), cc = input(c, cm.container);
   if (hasCur && ca && cc) {
     const r = ca.low / cc.low;
-    return { low: r3(cur.low! * r), high: r3(cur.high! * r), method: `current weight × average container-weight ratio ${r.toFixed(2)} (CalRecycle)`,
+    return { low: r3(cur.low! * r), high: r3(cur.high! * r), method: `current weight x average container-weight ratio ${r.toFixed(2)} (CalRecycle)`,
       inputs: [ca.id, cc.id], assumption: 'ratio of average beverage containers, not same-size' };
   }
   const da = input(c, m.density), dc = input(c, cm.density);
   if (area && p.thickness && da) {
     const t = thicknessCm(p.thickness);
-    return { low: r3(area * t * da.low), high: r3(area * t * da.high), method: 'same wall/film thickness × alternative density',
+    return { low: r3(area * t * da.low), high: r3(area * t * da.high), method: 'same wall/film thickness x alternative density',
       inputs: [da.id], assumption: 'same gauge as the current package' };
   }
   const sameFamily = (FLEX.has(key) && FLEX.has(curKey)) || (RIGID_PLASTIC.has(key) && RIGID_PLASTIC.has(curKey));
   if (hasCur && sameFamily) {
     if (da && dc) {
       const lo = da.low / dc.high, hi = da.high / dc.low;
-      return { low: r3(cur.low! * lo), high: r3(cur.high! * hi), method: 'current weight × density ratio', inputs: [da.id, dc.id],
+      return { low: r3(cur.low! * lo), high: r3(cur.high! * hi), method: 'current weight x density ratio', inputs: [da.id, dc.id],
         assumption: 'same gauge as the current package' };
     }
     return { low: cur.low, high: cur.high, method: 'equal weight assumed', inputs: [],

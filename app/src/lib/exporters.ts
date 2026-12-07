@@ -8,16 +8,16 @@ function cites(c: number[]) {
 export function toMarkdown(o: Output): string {
   const L: string[] = [];
   const title = o.profile?.company_description ? `Transition brief: ${o.profile.package_type ?? 'packaging'}` : o.workflow.name;
-  L.push(`# ${title}`, '', `_${o.workflow.name} · generated ${o.generated_at.slice(0, 10)} · corpus updated ${o.corpus_updated?.slice(0, 10) ?? 'n/a'}_`, '');
+  L.push(`# ${title}`, '', `_${o.workflow.name} | generated ${o.generated_at.slice(0, 10)} | corpus updated ${o.corpus_updated?.slice(0, 10) ?? 'n/a'}_`, '');
   if (o.question) L.push(`**Question:** ${o.question}`, '');
   L.push('> Research aid, not legal or financial advice. Estimates are order-of-magnitude.', '');
   for (const s of o.sections) {
-    L.push(`## ${s.title} — ${s.status ?? ''}`, '', `**${s.takeaway}**`, '');
+    L.push(`## ${s.title} - ${s.status ?? ''}`, '', `**${s.takeaway}**`, '');
     for (const c of s.claims) L.push(`- ${c.text}${cites(c.cites)}${c.verdict === 'partial' ? ' _(partially supported)_' : ''}`);
     const d = s.data ?? {};
     if (s.kind === 'alternatives')
       for (const opt of d.options ?? []) {
-        L.push('', `### ${opt.name} — fit: ${opt.fit}`);
+        L.push('', `### ${opt.name} - fit: ${opt.fit}`);
         for (const r of opt.reasons ?? []) L.push(`- ${r.text}${cites(r.cites ?? [])}`);
         for (const n of opt.needs ?? []) L.push(`- ${n.need}: **${n.rating}** ${n.note ?? ''}${cites(n.cites ?? [])}`);
       }
@@ -30,12 +30,12 @@ export function toMarkdown(o: Output): string {
       for (const r of d.rows ?? []) L.push(`| ${r.alternative} | ${r.location} | ${r.pathway ?? ''} | ${r.status} | ${r.note ?? ''}${cites(r.cites ?? [])} |`);
     }
     if (s.kind === 'claims') {
-      if (d.safe?.length) { L.push('', '**Supportable claims**'); for (const c of d.safe) L.push(`- "${c.claim}" — ${c.why}${cites(c.cites ?? [])}`); }
-      if (d.risky?.length) { L.push('', '**Risky claims**'); for (const c of d.risky) L.push(`- "${c.claim}" — ${c.why}${cites(c.cites ?? [])}`); }
+      if (d.safe?.length) { L.push('', '**Supportable claims**'); for (const c of d.safe) L.push(`- "${c.claim}" - ${c.why}${cites(c.cites ?? [])}`); }
+      if (d.risky?.length) { L.push('', '**Risky claims**'); for (const c of d.risky) L.push(`- "${c.claim}" - ${c.why}${cites(c.cites ?? [])}`); }
     }
     if (s.kind === 'cost' && d.available) {
       L.push('', `| Line item | ${d.options.map((x: any) => x.label).join(' | ')} |`, `|---|${d.options.map(() => '---').join('|')}|`);
-      L.push(`| Unit weight | ${d.options.map((x: any) => (x.weight_g.low === null ? 'gap' : `${x.weight_g.low.toFixed(1)}–${x.weight_g.high.toFixed(1)} g`)).join(' | ')} |`);
+      L.push(`| Unit weight | ${d.options.map((x: any) => (x.weight_g.low === null ? 'gap' : `${x.weight_g.low.toFixed(1)}-${x.weight_g.high.toFixed(1)} g`)).join(' | ')} |`);
       L.push(`| Material / unit | ${d.options.map((x: any) => range(x.material_cost)).join(' | ')} |`);
       for (const st of d.states) L.push(`| EPR fee / unit (${st}) | ${d.options.map((x: any) => ('low' in x.epr[st] ? range(x.epr[st]) : x.epr[st].status)).join(' | ')} |`);
       L.push(`| **Total / unit** | ${d.options.map((x: any) => range(x.total_per_unit)).join(' | ')} |`);

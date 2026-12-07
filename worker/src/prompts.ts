@@ -10,6 +10,7 @@ export const RULES = `Rules (follow all of them):
 - Never produce a number (price, fee, date, percentage, weight) unless it appears in a cited passage or in the CALCULATOR OUTPUT block.
 - Say what is missing. An honest evidence gap is a correct answer.
 - Never use ranking language like "best supplier"; never give legal or investment advice.
+- Write in American English (US spelling such as color, labeling, organization, center, aluminum) using plain keyboard punctuation: straight quotes, hyphens instead of en or em dashes, "to" for ranges in prose.
 - Return valid JSON exactly matching the requested shape. No markdown, no commentary.`;
 
 export const KIND_SCHEMAS: Record<SectionDef['kind'], string> = {

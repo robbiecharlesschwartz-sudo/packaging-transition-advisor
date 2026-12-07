@@ -64,15 +64,15 @@ export function ProfileForm({ meta, busy, onRun }: { meta: Meta | null; busy: bo
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="label" htmlFor="cat">Product category</label>
-              <select id="cat" className="field" value={p.product_category ?? ''} onChange={(e) => set({ product_category: e.target.value })}><option value="">—</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
+              <select id="cat" className="field" value={p.product_category ?? ''} onChange={(e) => set({ product_category: e.target.value })}><option value="">-</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
             </div>
             <div>
               <label className="label" htmlFor="pt">Package type *</label>
-              <select id="pt" className="field" required value={p.package_type ?? ''} onChange={(e) => set({ package_type: e.target.value })}><option value="">—</option>{PACKAGE_TYPES.map((c) => <option key={c}>{c}</option>)}</select>
+              <select id="pt" className="field" required value={p.package_type ?? ''} onChange={(e) => set({ package_type: e.target.value })}><option value="">-</option>{PACKAGE_TYPES.map((c) => <option key={c}>{c}</option>)}</select>
             </div>
             <div>
               <label className="label" htmlFor="mat">Current material</label>
-              <select id="mat" className="field" value={p.current_material ?? ''} onChange={(e) => set({ current_material: e.target.value })}><option value="">—</option>{MATERIALS_ENUM.map((c) => <option key={c}>{c}</option>)}</select>
+              <select id="mat" className="field" value={p.current_material ?? ''} onChange={(e) => set({ current_material: e.target.value })}><option value="">-</option>{MATERIALS_ENUM.map((c) => <option key={c}>{c}</option>)}</select>
             </div>
             <div>
               <label className="label" htmlFor="w">Unit weight (g)</label>
@@ -80,7 +80,7 @@ export function ProfileForm({ meta, busy, onRun }: { meta: Meta | null; busy: bo
             </div>
           </div>
           <div>
-            <span className="label">Dimensions (height L × width W × depth H cm, or volume)</span>
+            <span className="label">Dimensions (height L x width W x depth H cm, or volume)</span>
             <div className="grid grid-cols-5 gap-2">
               {(['l_cm', 'w_cm', 'h_cm', 'gusset_cm', 'volume_ml'] as const).map((k) => (
                 <input key={k} aria-label={k} placeholder={{ l_cm: 'L', w_cm: 'W', h_cm: 'H', gusset_cm: 'gusset', volume_ml: 'ml' }[k]} type="number" min={0} step="any" className="field px-2"
@@ -93,7 +93,7 @@ export function ProfileForm({ meta, busy, onRun }: { meta: Meta | null; busy: bo
               <label className="label" htmlFor="th">Wall / film thickness</label>
               <div className="flex gap-1">
                 <input id="th" type="number" min={0} step="any" className="field" value={p.thickness?.value ?? ''} onChange={(e) => set({ thickness: e.target.value ? { value: Number(e.target.value), unit: p.thickness?.unit ?? 'micron' } : undefined })} />
-                <select aria-label="thickness unit" className="field w-24" value={p.thickness?.unit ?? 'micron'} onChange={(e) => p.thickness && set({ thickness: { ...p.thickness, unit: e.target.value as any } })}><option value="micron">µm</option><option value="mm">mm</option></select>
+                <select aria-label="thickness unit" className="field w-24" value={p.thickness?.unit ?? 'micron'} onChange={(e) => p.thickness && set({ thickness: { ...p.thickness, unit: e.target.value as any } })}><option value="micron">microns</option><option value="mm">mm</option></select>
               </div>
             </div>
             <div>
@@ -131,7 +131,7 @@ export function ProfileForm({ meta, busy, onRun }: { meta: Meta | null; busy: bo
         </>
       )}
       <button type="submit" className="btn-primary w-full" disabled={busy || (isFree && !question.trim()) || (!isFree && !p.package_type)}>
-        {busy ? 'Running…' : 'Run'}
+        {busy ? 'Running...' : 'Run'}
       </button>
       <p className="text-xs2 text-sub">Live runs use the free LLM quota (limited per day). Replay mode shows complete example runs instantly.</p>
     </form>
