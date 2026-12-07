@@ -1,4 +1,4 @@
-import { grams, range } from '../../lib/format';
+import { grams, range, weightChange } from '../../lib/format';
 import { Cites } from '../ui';
 
 const RATING: Record<string, string> = {
@@ -100,7 +100,7 @@ export function CostTable({ d, inputN }: { d: any; inputN: Map<string, number> }
           {d.states.map((s: string) => (
             <tr key={s}><td>EPR fee / unit ({s})</td>{opts.map((o) => { const e = o.epr[s]; return <td key={o.key} className="num">{'low' in e ? <>{range(e)}<Cites ns={cite(e.inputs)} /></> : <span className="text-xs2 text-sub">{e.status}</span>}</td>; })}</tr>
           ))}
-          <tr><td>Freight delta / unit</td>{opts.map((o) => <td key={o.key} className="num text-xs2 text-sub">{o.freight.weight_delta_g ? `${o.freight.weight_delta_g.low > 0 ? '+' : ''}${o.freight.weight_delta_g.low.toFixed(1)} to ${o.freight.weight_delta_g.high.toFixed(1)} g; $ not cited` : '-'}</td>)}</tr>
+          <tr><td>Freight delta / unit</td>{opts.map((o) => <td key={o.key} className="num text-xs2 text-sub">{o.freight.weight_delta_g ? `${weightChange(o.freight.weight_delta_g)}; $ not cited` : '-'}</td>)}</tr>
           <tr className="font-semibold"><td>Estimated total / unit</td>{opts.map((o) => <td key={o.key} className="num">{range(o.total_per_unit)}</td>)}</tr>
           {d.annual_units ? <tr className="font-semibold"><td>Annual (x {Number(d.annual_units).toLocaleString('en-US')} units)</td>{opts.map((o) => <td key={o.key} className="num">{range(o.annual, 0)}</td>)}</tr> : null}
         </tbody>

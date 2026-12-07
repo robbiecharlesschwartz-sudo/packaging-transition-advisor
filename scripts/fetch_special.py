@@ -371,8 +371,8 @@ def trade(months: int = 12) -> None:
                          "median": round(med, 3), "periods": span, "n_months": len(vals)})
         monthly = "; ".join(f"{p[:4]}-{p[4:]}: ${u:.2f}/kg" for p, u in vals)
         parts.append(f"## HS {hs} {desc}\nUS import unit value {span}: median ${med:.2f}/kg, "
-                     f"10th-90th percentile range ${low:.2f}-${high:.2f}/kg ({len(vals)} months). Monthly: {monthly}.")
-        print(f"trade: {hs} {key:16} ${low:.2f}-{high:.2f}/kg")
+                     f"10th-90th percentile range ${low:.2f} to ${high:.2f}/kg ({len(vals)} months). Monthly: {monthly}.")
+        print(f"trade: {hs} {key:16} ${low:.2f} to ${high:.2f}/kg")
     write_json(STRUCTURED / "trade_unit_values.json", out_rows)
     span = f"{periods[0][:4]}-{periods[0][4:]} to {periods[-1][:4]}-{periods[-1][4:]}"
     save_generated("trade-unit-values", "\n\n".join(parts), dict(
