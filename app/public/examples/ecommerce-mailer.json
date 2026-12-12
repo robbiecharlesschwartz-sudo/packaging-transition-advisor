@@ -101,7 +101,7 @@
        1
       ],
       "verdict": "supported",
-      "note": "Tool output states mono-material PE film weighs 30.0 g and annual cost is $219,107-$219,950, implying 1,500,000 units based on the per-unit costs."
+      "note": "Tool output states mono-material PE film weighs 30.0 g and annual cost is $219,107 to $219,950, implying 1,500,000 units based on the per-unit costs."
      },
      {
       "text": "As of July 2025, producers distributing covered materials in Colorado must participate in the Producer Responsibility Program and pay dues to Circular Action Alliance.",
@@ -113,12 +113,12 @@
       "note": "Passages [14] and [15] state that as of July 2025, a producer cannot sell or distribute covered materials in Colorado unless they participate in the Producer Responsibility Program and register with Circular Action Alliance."
      },
      {
-      "text": "Mono-material PE film total annual cost is estimated at $219,107-$219,950, while kraft paper annual cost ranges from $37,076-$150,355.",
+      "text": "Mono-material PE film total annual cost is estimated at $219,107 to $219,950, while kraft paper annual cost ranges from $37,076 to $150,355.",
       "cites": [
        48
       ],
       "verdict": "supported",
-      "note": "Tool output directly states the annual cost for mono-material PE film is $219,107-$219,950 and for kraft paper is $37,076-$150,355."
+      "note": "Tool output directly states the annual cost for mono-material PE film is $219,107 to $219,950 and for kraft paper is $37,076 to $150,355."
      }
     ],
     "gaps": [],
@@ -958,10 +958,10 @@
     "id": "cost",
     "kind": "cost",
     "title": "Rough cost comparison",
-    "takeaway": "Switching from mono-material PE film to kraft paper changes estimated annual packaging material and EPR costs from $219,107-$219,950 to $37,076-$150,355 across the analyzed volume and states.",
+    "takeaway": "Switching from mono-material PE film to kraft paper changes estimated annual packaging material and EPR costs from about $219,107 to $219,950 a year down to $37,076 to $150,355 a year across the analyzed volume and states.",
     "claims": [
      {
-      "text": "Mono-material PE film total annual cost is estimated at $219,107-$219,950, while kraft paper annual cost ranges from $37,076-$150,355.",
+      "text": "Mono-material PE film total annual cost is estimated at $219,107 to $219,950, while kraft paper annual cost ranges from $37,076 to $150,355.",
       "cites": [
        48
       ],
@@ -4942,7 +4942,7 @@
     },
     {
      "section": "cost",
-     "text": "Mono-material PE film total annual cost is estimated at $219,107-$219,950, while kraft paper annual cost ranges from $37,076-$150,355.",
+     "text": "Mono-material PE film total annual cost is estimated at $219,107 to $219,950, while kraft paper annual cost ranges from $37,076 to $150,355.",
      "cites": [
       48
      ],

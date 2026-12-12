@@ -47,11 +47,11 @@ export async function runCost(env: Env, profile: Profile, alternatives: Alternat
 /** Compact text of the calculator result for the writer prompt (numbers the LLM may use). */
 export function costDigest(c: any): string {
   if (!c?.available) return `Cost calculator not run: ${c?.reason ?? 'n/a'}`;
-  const money = (x: any) => (x ? `$${x.low.toFixed(4)}-$${x.high.toFixed(4)}` : 'gap');
+  const money = (x: any) => (x ? `$${x.low.toFixed(4)} to $${x.high.toFixed(4)}` : 'gap');
   const lines = c.options.map((o: any) => {
     const fees = Object.entries(o.epr).map(([s, e]: any) => `${s}: ${'low' in e ? money(e) : e.status}`).join('; ');
-    const w = o.weight_g.low !== null ? `${o.weight_g.low.toFixed(1)}-${o.weight_g.high.toFixed(1)} g (${o.weight_g.method})` : 'weight gap';
-    return `- ${o.label}: weight ${w}; material ${money(o.material_cost)}${o.material_cost ? ` [${o.material_cost.basis}]` : ''}; EPR fee per unit ${fees}; total per unit ${money(o.total_per_unit)}${o.annual ? `; annual $${Math.round(o.annual.low).toLocaleString('en-US')}-$${Math.round(o.annual.high).toLocaleString('en-US')}` : ''}`;
+    const w = o.weight_g.low !== null ? `${o.weight_g.low.toFixed(1)} to ${o.weight_g.high.toFixed(1)} g (${o.weight_g.method})` : 'weight gap';
+    return `- ${o.label}: weight ${w}; material ${money(o.material_cost)}${o.material_cost ? ` [${o.material_cost.basis}]` : ''}; EPR fee per unit ${fees}; total per unit ${money(o.total_per_unit)}${o.annual ? `; annual $${Math.round(o.annual.low).toLocaleString('en-US')} to $${Math.round(o.annual.high).toLocaleString('en-US')}` : ''}`;
   });
   return [...lines, `Confidence: ${c.confidence}. Gaps: ${c.gaps.join(' | ')}`].join('\n');
 }

@@ -35,7 +35,7 @@ export function toMarkdown(o: Output): string {
     }
     if (s.kind === 'cost' && d.available) {
       L.push('', `| Line item | ${d.options.map((x: any) => x.label).join(' | ')} |`, `|---|${d.options.map(() => '---').join('|')}|`);
-      L.push(`| Unit weight | ${d.options.map((x: any) => (x.weight_g.low === null ? 'gap' : `${x.weight_g.low.toFixed(1)}-${x.weight_g.high.toFixed(1)} g`)).join(' | ')} |`);
+      L.push(`| Unit weight | ${d.options.map((x: any) => (x.weight_g.low === null ? 'gap' : `${x.weight_g.low.toFixed(1)} to ${x.weight_g.high.toFixed(1)} g`)).join(' | ')} |`);
       L.push(`| Material / unit | ${d.options.map((x: any) => range(x.material_cost)).join(' | ')} |`);
       for (const st of d.states) L.push(`| EPR fee / unit (${st}) | ${d.options.map((x: any) => ('low' in x.epr[st] ? range(x.epr[st]) : x.epr[st].status)).join(' | ')} |`);
       L.push(`| **Total / unit** | ${d.options.map((x: any) => range(x.total_per_unit)).join(' | ')} |`);

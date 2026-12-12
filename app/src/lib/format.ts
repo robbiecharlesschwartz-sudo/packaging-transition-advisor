@@ -25,7 +25,27 @@ export function range(r: { low: number; high: number } | null | undefined, digit
 export function grams(lo: number | null, hi: number | null): string {
   if (lo === null || hi === null) return '-';
   const f = (x: number) => (x >= 100 ? x.toFixed(0) : x.toFixed(1));
-  return lo === hi ? `${f(lo)} g` : `${f(lo)}-${f(hi)} g`;
+  return lo === hi ? `${f(lo)} g` : `${f(lo)} to ${f(hi)} g`;
+}
+
+/** Describe a signed range in words so a minus sign never sits next to a range separator.
+ *  e.g. {-0.053,-0.037} -> "$0.037 to $0.053 less"; {-0.01,0.02} -> "$0.010 less to $0.020 more". */
+function signedRange(lo: number, hi: number, fmt: (x: number) => string, less: string, more: string, same: string): string {
+  const eps = 1e-9;
+  if (Math.abs(lo) < eps && Math.abs(hi) < eps) return same;
+  if (hi <= eps) return Math.abs(lo - hi) < eps ? `${fmt(-lo)} ${less}` : `${fmt(-hi)} to ${fmt(-lo)} ${less}`;
+  if (lo >= -eps) return Math.abs(lo - hi) < eps ? `${fmt(hi)} ${more}` : `${fmt(lo)} to ${fmt(hi)} ${more}`;
+  return `${fmt(-lo)} ${less} to ${fmt(hi)} ${more}`;
+}
+
+export function costChange(r: { low: number; high: number } | null | undefined, digits?: number): string {
+  if (!r) return '-';
+  return signedRange(r.low, r.high, (x) => usd(x, digits), 'less', 'more', 'no change');
+}
+
+export function weightChange(r: { low: number; high: number } | null | undefined): string {
+  if (!r) return '-';
+  return signedRange(r.low, r.high, (x) => `${x.toFixed(1)} g`, 'lighter', 'heavier', 'same weight');
 }
 
 export function compact(n: number): string {

@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { range } from '../lib/format';
+import { costChange, range } from '../lib/format';
 import type { Output, Section } from '../lib/types';
 import { ClaimList, Cites, EvidenceCtx, Gaps, Removed, SourceLine, StatusBadge } from './ui';
 import { CostRangeChart, CostStackChart, EvidenceCharts, PpiChart } from './viz/charts';
@@ -18,7 +18,7 @@ function ProductPanel({ d }: { d: any }) {
   const f = d.facts;
   if (!f) return null;
   const dims = f.dimensions ? [f.dimensions.l_cm && `${f.dimensions.l_cm} cm`, f.dimensions.w_cm && `${f.dimensions.w_cm} cm`, f.dimensions.h_cm && `${f.dimensions.h_cm} cm`].filter(Boolean).join(' x ') + (f.dimensions.volume_ml ? `${f.dimensions.l_cm ? ' | ' : ''}${f.dimensions.volume_ml} ml` : '') + (f.dimensions.gusset_cm ? ` | gusset ${f.dimensions.gusset_cm} cm` : '') : '';
-  const weight = f.unit_weight_g ? `${f.unit_weight_g} g (given)` : f.weight_estimate?.low != null ? `${f.weight_estimate.low.toFixed(1)}-${f.weight_estimate.high.toFixed(1)} g (estimated)` : '-';
+  const weight = f.unit_weight_g ? `${f.unit_weight_g} g (given)` : f.weight_estimate?.low != null ? `${f.weight_estimate.low.toFixed(1)} to ${f.weight_estimate.high.toFixed(1)} g (estimated)` : '-';
   const rows: [string, string][] = [
     ['Product', [f.product_category, f.company].filter(Boolean).join(' | ') || '-'],
     ['Package', f.package_type ?? '-'],
@@ -185,7 +185,7 @@ export function KpiTiles({ o }: { o: Output }) {
   const k = o.kpis;
   const tiles = [
     { label: 'Recommended alternative', value: k.recommended_alternative?.name ?? '-', sub: k.recommended_alternative ? `${k.recommended_alternative.fit} fit` : 'none rated Strong or Possible' },
-    { label: 'Cost change per unit', value: k.cost_change_per_unit ? range(k.cost_change_per_unit) : '-', sub: k.cost_change_per_unit ? `${k.cost_change_per_unit.alternative} vs current | ${k.cost_change_per_unit.confidence} confidence` : 'not estimated' },
+    { label: 'Cost change per unit', value: k.cost_change_per_unit ? costChange(k.cost_change_per_unit) : '-', sub: k.cost_change_per_unit ? `${k.cost_change_per_unit.alternative} vs current | ${k.cost_change_per_unit.confidence} confidence` : 'not estimated' },
     { label: 'States with EPR fees in effect', value: k.states_with_fees.length ? k.states_with_fees.join(', ') : 'None', sub: 'among the selected sales states' },
     { label: 'Evidence strength', value: k.evidence_strength.label, sub: `${k.evidence_strength.supported_share}% of claims verified | ${k.evidence_strength.primary_share}% primary sources`, meter: k.evidence_strength.supported_share },
   ];
