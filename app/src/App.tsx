@@ -205,7 +205,7 @@ export function App({ embed = false }: { embed?: boolean }) {
                 {tab === 'how' && (
                   <div className="space-y-3">
                     <div className="card p-4 text-sm2">
-                      <b>The loop:</b> question -> search reference documents -> relevant passages -> cited summary report. Each box below is a real, logged step of this run (Cloudflare Workflows). Click one to see its actual inputs and outputs.
+                      <b>The loop:</b> question {'->'} search reference documents {'->'} relevant passages {'->'} cited summary report. Each box below is a real, logged step of this run (Cloudflare Workflows). Click one to see its actual inputs and outputs.
                     </div>
                     <WorkflowGraph steps={run!.steps} needs={needs} />
                   </div>
