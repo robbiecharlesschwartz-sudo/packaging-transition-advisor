@@ -14,5 +14,5 @@ jobs:
           URL: ${{ secrets.WORKER_URL || 'https://packaging-transition-advisor.pta-worker.workers.dev' }}
         run: |
           curl -fsS "$URL/api/health"
-          curl -fsS "$URL/api/meta" | python3 -c "import sys,json;m=json.load(sys.stdin);assert m['chunks']>0, m;print('chunks',m['chunks'])"
+          curl -fsS "$URL/api/meta" | python3 -c "import sys,json;m=json.load(sys.stdin);n=int(m['chunks']);assert n>0, m;print('chunks',n)"
           curl -fsS "$URL/" | grep -q "Packaging Transition Advisor"

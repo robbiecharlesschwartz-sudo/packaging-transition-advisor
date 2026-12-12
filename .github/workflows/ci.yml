@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Python deps
-        run: pip install -r requirements.txt
+        run: pip install -r scripts/requirements.txt
       - name: Cost calculator tests (hand-checked cases)
         run: python -m pytest -q cost/tests
       - name: Worker typecheck + tests (TS calculator must match Python cases)
