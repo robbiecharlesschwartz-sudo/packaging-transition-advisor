@@ -9,10 +9,10 @@ A company asks: *"What happens if we move our packaging to a sustainable alterna
 This tool answers the way a careful analyst would:
 
 ```
-your question  →  search a library of dated public documents  →  pull out the relevant passages  →  write a short report where every sentence cites its passage
+your question  ->  search a library of dated public documents  ->  pull out the relevant passages  ->  write a short report
 ```
 
-The library holds about 110 curated public sources: state packaging laws, the FTC Green Guides, city recycling program lists, open-access research papers, SEC filings, official trade price statistics, and producer fee schedules. Every sentence in the report links to the exact passage it came from (publisher, date, reliability tier). When the documents do not cover something, the report says so instead of guessing.
+The library holds about 110 curated public sources: state packaging laws, the FTC Green Guides, city recycling program lists, open-access research papers, SEC filings, official trade price statistics, and producer fee schedules. Every sentence in the report links to the exact passage it came from (publisher, date, reliability tier). If the documents leave a gap, the report flags it rather than speculating.
 
 On top of that loop: a **cost calculator** (deterministic code fed only by cited numbers), a **sourcing search** (suppliers and US plant locations from SEC filings), and a **verification pass** that removes any claim its cited passage does not support.
 
@@ -26,11 +26,11 @@ Describe a package (or just ask a question) and pick a workflow:
 |---|---|
 | Full transition brief | Product & current packaging, alternatives with fit ratings, state-by-state regulation (map + timeline), end-of-life reality check, green-claims risk, supply chain, cost range table, supplier shortlist + plant map, competitor context, evidence gaps |
 | Free question | The core research agent: a short cited answer |
-| Regulatory scan · Alternatives fit · End-of-life check · Green-claims check · Cost estimate · Competitor scan · Sourcing search · Market entry overview | One focused part of the brief |
+| Regulatory scan, Alternatives fit, End-of-life check, Green-claims check, Cost estimate, Competitor scan, Sourcing search, Market entry overview | One focused part of the brief |
 
 Every section carries a label: **Grounded** (every claim supported), **Partial** (some claims removed or flagged), or **Evidence Gap** (the corpus cannot answer). Exports: Markdown, JSON (full run), and a print-ready PDF report.
 
-The **How this answer was made** tab shows the real run as a workflow: each node is a logged step (plan → search → passages → cost / sourcing → write → verify → report) with its actual inputs and outputs.
+The **How this answer was made** tab shows the real run as a workflow: each node is a logged step (plan -> search -> passages -> cost / sourcing -> write -> verify -> report) with its actual inputs and outputs.
 
 ![Workflow](docs/screenshots/snack-pouch-how-desktop-top.png)
 
@@ -87,7 +87,7 @@ cp .env.example .env            # set ADMIN_TOKEN (any long random string) and W
 4. Secrets: `python scripts/set_secret.py ADMIN_TOKEN --worker` and `python scripts/set_secret.py GEMINI_API_KEY --worker` (or paste into `PASTE_KEY_HERE.txt` and run `python scripts/upload_key_file.py GEMINI_API_KEY`). The Gemini key must come from an AI Studio project **with no billing attached** to stay on the free tier.
 5. Build and deploy: `npm run build --prefix app && cd worker && npx wrangler deploy`
 6. Load the corpus: `python scripts/fetch.py && python scripts/fetch_special.py all && python scripts/parse.py && python scripts/chunk.py && python scripts/build_price_inputs.py && python scripts/build_suppliers.py && python scripts/embed.py && python scripts/load_structured.py`
-7. GitHub repo secrets for the scheduled jobs: `WORKER_URL`, `ADMIN_TOKEN` (Settings → Secrets and variables → Actions).
+7. GitHub repo secrets for the scheduled jobs: `WORKER_URL`, `ADMIN_TOKEN` (Settings -> Secrets and variables -> Actions).
 
 ## Local development
 
@@ -116,7 +116,7 @@ Useful scripts: `scripts/ask.py "query"` (print top retrieved chunks), `scripts/
 
 ```
 corpus/      sources.csv (every source, dated + licensed), structured/ (fees, laws, suppliers, prices), ingest_report.md
-scripts/     fetch → parse → chunk → tag → embed; price/supplier builders; refresh; acceptance; CLIs
+scripts/     fetch -> parse -> chunk -> tag -> embed; price/supplier builders; refresh; acceptance; CLIs
 cost/        geometry.py, calculator.py, price_inputs.json (every value cited), tests/
 workflows/   10 workflow definitions (YAML: filters, prompts, output schema, sections)
 pipeline/    steps.ts: the named steps shared by the Workflow and the node-graph view
