@@ -72,7 +72,7 @@ Requirements: Node 20+, Python 3.11+, git. Everything else installs from the rep
 ```bash
 git clone https://github.com/robbiecharlesschwartz-sudo/packaging-transition-advisor
 cd packaging-transition-advisor
-pip install -r requirements.txt
+pip install -r scripts/requirements.txt
 cd worker && npm ci && cd ../app && npm ci && cd ..
 cp .env.example .env            # set ADMIN_TOKEN (any long random string) and WORKER_URL
 ```
