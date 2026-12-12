@@ -59,29 +59,63 @@ const PROGRESS = [
 
 export function ProgressStrip({ steps, status }: { steps: Step[]; status: string }) {
   const by = new Map(steps.map((s) => [s.step_id.replace(/-\d+$/, ''), s]));
-  const text = (id: string) => {
+  const details = (id: string): string[] => {
     const s = by.get(id)?.summary ?? {};
-    if (id === 'plan' && s.sub_queries) return `${s.sub_queries} sub-queries`;
-    if (id === 'retrieve' && s.searched_chunks) return `${Number(s.searched_chunks).toLocaleString('en-US')} chunks · ${s.documents} docs`;
-    if (id === 'passages' && s.kept) return `${s.kept} passages kept`;
-    if (id === 'write' && s.claims !== undefined) return `${s.claims} claims drafted`;
-    if (id === 'verify' && s.checked !== undefined) return `${s.supported}/${s.checked} supported · ${s.removed} removed`;
-    return '';
+    if (id === 'plan' && s.sub_queries) return [`${s.sub_queries} sub-queries`];
+    if (id === 'retrieve' && s.searched_chunks) return [`${Number(s.searched_chunks).toLocaleString('en-US')} chunks`, `${s.documents} docs`];
+    if (id === 'passages' && s.kept) return [`${s.kept} passages kept`];
+    if (id === 'write' && s.claims !== undefined) return [`${s.claims} claims drafted`];
+    if (id === 'verify' && s.checked !== undefined) return [`${s.supported}/${s.checked} supported`, ...(s.removed ? [`${s.removed} removed`] : [])];
+    return [];
   };
+  const states = PROGRESS.map((p) => by.get(p.id)?.status ?? 'pending');
+  const doneCount = states.filter((st) => st === 'done').length;
+  const headline = status === 'error' ? 'Run failed' : doneCount === PROGRESS.length ? 'Complete' : `${doneCount} of ${PROGRESS.length} steps`;
+  const headTone = status === 'error' ? 'text-danger' : doneCount === PROGRESS.length ? 'text-ok' : 'text-sub';
   return (
-    <ol className="flex flex-wrap items-center gap-2" aria-live="polite">
-      {PROGRESS.map((p, i) => {
-        const st = by.get(p.id)?.status;
-        const tone = st === 'done' ? 'border-line text-ink' : st === 'running' ? 'border-sub text-ink animate-pulse' : st === 'error' ? 'border-danger/40 bg-danger/10 text-danger' : 'pill-gap';
-        return (
-          <li key={p.id} className="flex items-center gap-2">
-            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${tone}`}>{st === 'done' && <span className="mr-1 text-ok">✓</span>}{p.label}{text(p.id) ? ` · ${text(p.id)}` : ''}</span>
-            {i < PROGRESS.length - 1 && <Icon name="chevron" className="h-3 w-3 text-sub" />}
-          </li>
-        );
-      })}
-      {status === 'error' && <li className="text-xs2 text-danger">Run failed</li>}
-    </ol>
+    <div>
+      <div className="mb-3 flex items-center justify-between">
+        <span className="kicker">Pipeline</span>
+        <span className={`text-[11px] font-medium tabular ${headTone}`}>{headline}</span>
+      </div>
+      <ol className="grid grid-cols-1 sm:grid-cols-6" aria-live="polite">
+        {PROGRESS.map((p, i) => {
+          const st = states[i];
+          const last = i === PROGRESS.length - 1;
+          const node =
+            st === 'done' ? 'border-ok/50 bg-ok/15 text-ok'
+            : st === 'running' ? 'border-line bg-raised text-ink'
+            : st === 'error' ? 'border-danger/50 bg-danger/10 text-danger'
+            : 'border-dashed border-line bg-surface text-sub';
+          const label = st === 'pending' ? 'text-sub' : st === 'error' ? 'text-danger' : 'text-ink';
+          const sr = st === 'done' ? 'done' : st === 'running' ? 'in progress' : st === 'error' ? 'failed' : 'not started';
+          return (
+            <li key={p.id} className="relative flex gap-3 pb-4 last:pb-0 sm:flex-col sm:items-center sm:gap-1.5 sm:px-1 sm:pb-0 sm:text-center" aria-current={st === 'running' ? 'step' : undefined}>
+              {!last && (
+                <span aria-hidden className="absolute left-[11px] top-7 bottom-1 w-[2px] overflow-hidden rounded-full bg-line sm:left-[calc(50%+18px)] sm:top-[11px] sm:bottom-auto sm:h-[2px] sm:w-[calc(100%-36px)]">
+                  <span className={`block h-full w-full origin-top bg-ok/60 transition-transform duration-500 ease-out sm:origin-left ${st === 'done' ? 'scale-100' : 'scale-0'}`} />
+                </span>
+              )}
+              <span className={`relative z-[1] flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10.5px] font-semibold tabular transition-colors duration-300 ${node}`}>
+                {st === 'running' && <span aria-hidden className="absolute -inset-px rounded-full border-2 border-ink border-r-transparent border-t-transparent motion-safe:animate-spin" />}
+                {st === 'done' ? (
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                ) : st === 'error' ? '!' : i + 1}
+              </span>
+              <div className="min-w-0 pt-0.5 sm:pt-0">
+                <div className={`text-[12px] font-medium leading-4 transition-colors duration-300 ${label}`}>
+                  {p.label}<span className="sr-only">, {sr}</span>
+                </div>
+                <div className="mt-0.5 min-h-[15px] text-[11px] leading-[15px] text-sub tabular">
+                  {details(p.id).map((d) => <div key={d}>{d}</div>)}
+                  {st === 'running' && details(p.id).length === 0 && <div>Working...</div>}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

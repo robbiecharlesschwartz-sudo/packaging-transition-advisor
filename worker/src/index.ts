@@ -94,7 +94,7 @@ async function meta(env: Env): Promise<Response> {
     env.DB.prepare('SELECT layer, COUNT(*) AS n FROM documents GROUP BY layer').all<any>(),
   ]);
   return json({
-    corpus_updated: updated?.value ?? null, documents: docs?.n ?? 0, documents_excluding_news: docs?.non_news ?? 0, chunks: chunks?.n ?? 0,
+    corpus_updated: updated?.value ?? null, documents: docs?.n ?? 0, documents_excluding_news: docs?.non_news ?? 0, chunks: Number(chunks?.n ?? 0),
     layers: Object.fromEntries(layers.results.map((l) => [l.layer, l.n])),
     workflows: [...workflows().values()].map((w) => ({ id: w.id, name: w.name, description: w.description, needs: w.needs, sections: w.sections.map((s) => ({ id: s.id, title: s.title, kind: s.kind })) })),
     steps: STEPS, materials: MATERIALS, price_inputs_generated: CATALOG.generated,
