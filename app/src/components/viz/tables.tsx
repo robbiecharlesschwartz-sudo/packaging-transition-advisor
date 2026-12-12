@@ -75,7 +75,7 @@ export function ClaimsRisk({ safe, risky }: { safe: any[]; risky: any[] }) {
     <div className={`rounded-[8px] border p-3 ${tone}`}>
       <div className="label">{title} ({items.length})</div>
       <ul className="space-y-3 text-sm2">
-        {items.map((c, i) => <li key={i}><div className="font-semibold">“{c.claim}”</div><div className="text-sub">{c.why}<Cites ns={c.cites} /></div></li>)}
+        {items.map((c, i) => <li key={i}><div className="font-semibold">"{c.claim}"</div><div className="text-sub">{c.why}<Cites ns={c.cites} /></div></li>)}
       </ul>
     </div>
   );
@@ -95,14 +95,14 @@ export function CostTable({ d, inputN }: { d: any; inputN: Map<string, number> }
       <table className="tbl min-w-[640px]">
         <thead><tr><th>Line item</th>{opts.map((o) => <th key={o.key} className="num">{o.label}</th>)}</tr></thead>
         <tbody>
-          <tr><td>Unit weight (g)</td>{opts.map((o) => <td key={o.key} className="num" title={o.weight_g.method + (o.weight_g.assumption ? ` — ${o.weight_g.assumption}` : '')}>{grams(o.weight_g.low, o.weight_g.high)}<Cites ns={cite(o.weight_g.inputs)} /></td>)}</tr>
+          <tr><td>Unit weight (g)</td>{opts.map((o) => <td key={o.key} className="num" title={o.weight_g.method + (o.weight_g.assumption ? ` - ${o.weight_g.assumption}` : '')}>{grams(o.weight_g.low, o.weight_g.high)}<Cites ns={cite(o.weight_g.inputs)} /></td>)}</tr>
           <tr><td>Material cost / unit</td>{opts.map((o) => <td key={o.key} className="num" title={o.material_cost?.basis}>{range(o.material_cost)}<Cites ns={cite(o.material_cost?.inputs)} /></td>)}</tr>
           {d.states.map((s: string) => (
             <tr key={s}><td>EPR fee / unit ({s})</td>{opts.map((o) => { const e = o.epr[s]; return <td key={o.key} className="num">{'low' in e ? <>{range(e)}<Cites ns={cite(e.inputs)} /></> : <span className="text-xs2 text-sub">{e.status}</span>}</td>; })}</tr>
           ))}
-          <tr><td>Freight delta / unit</td>{opts.map((o) => <td key={o.key} className="num text-xs2 text-sub">{o.freight.weight_delta_g ? `${o.freight.weight_delta_g.low > 0 ? '+' : ''}${o.freight.weight_delta_g.low.toFixed(1)} to ${o.freight.weight_delta_g.high.toFixed(1)} g; $ not cited` : '—'}</td>)}</tr>
+          <tr><td>Freight delta / unit</td>{opts.map((o) => <td key={o.key} className="num text-xs2 text-sub">{o.freight.weight_delta_g ? `${o.freight.weight_delta_g.low > 0 ? '+' : ''}${o.freight.weight_delta_g.low.toFixed(1)} to ${o.freight.weight_delta_g.high.toFixed(1)} g; $ not cited` : '-'}</td>)}</tr>
           <tr className="font-semibold"><td>Estimated total / unit</td>{opts.map((o) => <td key={o.key} className="num">{range(o.total_per_unit)}</td>)}</tr>
-          {d.annual_units ? <tr className="font-semibold"><td>Annual (× {Number(d.annual_units).toLocaleString('en-US')} units)</td>{opts.map((o) => <td key={o.key} className="num">{range(o.annual, 0)}</td>)}</tr> : null}
+          {d.annual_units ? <tr className="font-semibold"><td>Annual (x {Number(d.annual_units).toLocaleString('en-US')} units)</td>{opts.map((o) => <td key={o.key} className="num">{range(o.annual, 0)}</td>)}</tr> : null}
         </tbody>
       </table>
     </div>
@@ -123,8 +123,8 @@ export function SupplierTable({ byAlt }: { byAlt: Record<string, any[]> }) {
                   <tr key={r.supplier_id}>
                     <td className="font-medium">{r.company_name}</td>
                     <td>{r.match}</td>
-                    <td>{r.certifications.join(', ') || '—'}</td>
-                    <td>{r.nearest ? `${r.nearest.city}, ${r.nearest.state} (${r.nearest.km.toLocaleString('en-US')} km from ${r.nearest.to_state})` : `— (${r.us_plants} listed)`}</td>
+                    <td>{r.certifications.join(', ') || '-'}</td>
+                    <td>{r.nearest ? `${r.nearest.city}, ${r.nearest.state} (${r.nearest.km.toLocaleString('en-US')} km from ${r.nearest.to_state})` : `none listed nearby (${r.us_plants} plants total)`}</td>
                     <td>{r.scale_tier}</td>
                     <td className="text-sub">{r.cost_evidence}</td>
                     <td><Cites ns={r.cites} />{r.inquiry_url && <a className="ml-1 text-xs2 underline" href={r.inquiry_url} target="_blank" rel="noreferrer">filing</a>}</td>

@@ -11,15 +11,15 @@ import { Icon } from './ui';
 
 // What each node is, in workflow-builder terms (type line under the node name).
 const KIND: Record<string, { type: string; tone: string }> = {
-  input: { type: 'Trigger · form / question', tone: 'bg-ok/15 text-ok' },
-  plan: { type: 'LLM · Gemini (lite)', tone: 'bg-raised text-ink border border-line' },
-  retrieve: { type: 'Vectorize + D1 FTS5 · RRF', tone: 'bg-warn/15 text-warn' },
-  passages: { type: 'Code · dedupe + number', tone: 'bg-raised text-sub' },
-  cost: { type: 'Code · cited calculator', tone: 'bg-raised text-sub' },
-  sourcing: { type: 'Code · suppliers table', tone: 'bg-raised text-sub' },
-  write: { type: 'LLM · Gemini', tone: 'bg-raised text-ink border border-line' },
-  verify: { type: 'Code + LLM · fact-check', tone: 'bg-raised text-ink border border-line' },
-  report: { type: 'Output · cited brief', tone: 'bg-ok/15 text-ok' },
+  input: { type: 'Trigger | form / question', tone: 'bg-ok/15 text-ok' },
+  plan: { type: 'LLM | Gemini (lite)', tone: 'bg-raised text-ink border border-line' },
+  retrieve: { type: 'Vectorize + D1 FTS5 | RRF', tone: 'bg-warn/15 text-warn' },
+  passages: { type: 'Code | dedupe + number', tone: 'bg-raised text-sub' },
+  cost: { type: 'Code | cited calculator', tone: 'bg-raised text-sub' },
+  sourcing: { type: 'Code | suppliers table', tone: 'bg-raised text-sub' },
+  write: { type: 'LLM | Gemini', tone: 'bg-raised text-ink border border-line' },
+  verify: { type: 'Code + LLM | fact-check', tone: 'bg-raised text-ink border border-line' },
+  report: { type: 'Output | cited brief', tone: 'bg-ok/15 text-ok' },
 };
 
 type Data = { def: StepDef; step?: Step; active: boolean; count: string; ms: number | null };
@@ -28,13 +28,13 @@ function countFor(id: string, s: any = {}): string {
   switch (id) {
     case 'input': return s.workflow ? String(s.workflow).replace(/_/g, ' ') : '';
     case 'plan': return s.sub_queries ? `${s.sub_queries} sub-queries` : '';
-    case 'retrieve': return s.searched_chunks ? `${Number(s.searched_chunks).toLocaleString('en-US')} chunks · ${s.documents} docs` : '';
+    case 'retrieve': return s.searched_chunks ? `${Number(s.searched_chunks).toLocaleString('en-US')} chunks | ${s.documents} docs` : '';
     case 'passages': return s.kept ? `${s.kept} passages kept` : '';
-    case 'cost': return s.options ? `${s.options} options · ${s.cited_inputs} cited inputs` : '';
+    case 'cost': return s.options ? `${s.options} options | ${s.cited_inputs} cited inputs` : '';
     case 'sourcing': return s.suppliers_matched !== undefined ? `${s.suppliers_matched} suppliers matched` : '';
     case 'write': return s.claims !== undefined ? `${s.claims} claims drafted` : '';
-    case 'verify': return s.checked !== undefined ? `${s.supported}/${s.checked} supported · ${s.removed} removed` : '';
-    case 'report': return s.sections ? `${s.sections} sections · ${s.cited ?? 0} sources` : '';
+    case 'verify': return s.checked !== undefined ? `${s.supported}/${s.checked} supported | ${s.removed} removed` : '';
+    case 'report': return s.sections ? `${s.sections} sections | ${s.cited ?? 0} sources` : '';
     default: return '';
   }
 }
@@ -71,7 +71,7 @@ function StepNode({ data, selected }: NodeProps<Node<Data>>) {
         </div>
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-line px-2.5 py-1.5">
-        <span className="truncate text-[10.5px] text-sub">{data.count || '—'}</span>
+        <span className="truncate text-[10.5px] text-sub">{data.count || '-'}</span>
         <span className="flex shrink-0 items-center gap-1.5">
           {data.ms !== null && <span className="text-[10px] tabular-nums text-sub">{data.ms < 1000 ? `${data.ms} ms` : `${(data.ms / 1000).toFixed(1)} s`}</span>}
           <span className={`chip ${badge[1]}`}>{badge[0]}</span>
@@ -149,8 +149,8 @@ export function WorkflowGraph({ steps, needs }: { steps: Step[]; needs: { cost: 
       <div className="card overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-line px-3 py-2">
           <span className="flex items-center gap-1.5 text-[12.5px] font-semibold"><span className="h-2 w-2 rounded-full bg-ok" />Execution</span>
-          <span className="text-[11px] text-sub">{done}/{total} nodes succeeded{totalMs > 0 ? ` · ${(totalMs / 1000).toFixed(1)} s total` : ''}</span>
-          <span className="ml-auto text-[11px] text-sub">Cloudflare Workflows · each node is a durable, logged step · click a node to inspect it</span>
+          <span className="text-[11px] text-sub">{done}/{total} nodes succeeded{totalMs > 0 ? ` | ${(totalMs / 1000).toFixed(1)} s total` : ''}</span>
+          <span className="ml-auto text-[11px] text-sub">Cloudflare Workflows | each node is a durable, logged step | click a node to inspect it</span>
         </div>
         <div className="h-[440px] md:h-[500px]">
           <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} fitView fitViewOptions={{ padding: 0.08 }}

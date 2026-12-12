@@ -10,22 +10,22 @@ export const STATE_NAMES: Record<string, string> = {
 export const NAME_TO_ABBR = Object.fromEntries(Object.entries(STATE_NAMES).map(([k, v]) => [v, k]));
 
 export function usd(x: number | null | undefined, digits?: number): string {
-  if (x === null || x === undefined || !Number.isFinite(x)) return '—';
+  if (x === null || x === undefined || !Number.isFinite(x)) return '-';
   const a = Math.abs(x);
   const d = digits ?? (a >= 100 ? 0 : a >= 1 ? 2 : a >= 0.01 ? 3 : 4);
-  return `${x < 0 ? '−' : ''}$${a.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+  return `${x < 0 ? '-' : ''}$${a.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 }
 
 export function range(r: { low: number; high: number } | null | undefined, digits?: number): string {
-  if (!r) return '—';
+  if (!r) return '-';
   if (Math.abs(r.low - r.high) < 1e-9) return usd(r.low, digits);
-  return `${usd(r.low, digits)} – ${usd(r.high, digits)}`;
+  return `${usd(r.low, digits)} to ${usd(r.high, digits)}`;
 }
 
 export function grams(lo: number | null, hi: number | null): string {
-  if (lo === null || hi === null) return '—';
+  if (lo === null || hi === null) return '-';
   const f = (x: number) => (x >= 100 ? x.toFixed(0) : x.toFixed(1));
-  return lo === hi ? `${f(lo)} g` : `${f(lo)}–${f(hi)} g`;
+  return lo === hi ? `${f(lo)} g` : `${f(lo)}-${f(hi)} g`;
 }
 
 export function compact(n: number): string {

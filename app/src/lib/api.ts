@@ -26,7 +26,7 @@ export async function loadBundledExample(slug: string): Promise<Run> {
 }
 
 export const EXAMPLES = [
-  { slug: 'snack-pouch', label: 'Snack pouch (multilayer film → recyclable options)' },
-  { slug: 'cosmetics-bottle', label: 'Cosmetics bottle (PET → rPET, glass, aluminum, refill)' },
-  { slug: 'ecommerce-mailer', label: 'E-commerce mailer (poly → paper) in EPR states' },
+  { slug: 'snack-pouch', label: 'Snack pouch (multilayer film to recyclable options)' },
+  { slug: 'cosmetics-bottle', label: 'Cosmetics bottle (PET to rPET, glass, aluminum, refill)' },
+  { slug: 'ecommerce-mailer', label: 'E-commerce mailer (poly to paper) in EPR states' },
 ];

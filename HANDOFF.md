@@ -18,12 +18,12 @@ Status as of 2026-11-18 (end of the Windows session). Give this file to Claude C
 2. `curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" $WORKER_URL/api/admin/recount`
 3. `npm run build --prefix ../app && npx wrangler deploy`
 4. `python scripts/acceptance.py --live --repair` and fix anything that fails.
-5. GitHub repo secrets `WORKER_URL` and `ADMIN_TOKEN` (Settings → Secrets and variables → Actions).
+5. GitHub repo secrets `WORKER_URL` and `ADMIN_TOKEN` (Settings -> Secrets and variables -> Actions).
 
 ## Secrets on the new machine (never committed)
 - `cd worker && npx wrangler login` (Cloudflare OAuth in the browser).
 - `ADMIN_TOKEN` lives only in the Windows `.env` and as a Worker secret. Easiest: make a new one and set it in both places:
-  `python -c "import secrets;print(secrets.token_urlsafe(32))"` → put it in `.env` as `ADMIN_TOKEN=...`, then `python scripts/set_secret.py ADMIN_TOKEN --worker` (or paste into `PASTE_KEY_HERE.txt` and `python scripts/upload_key_file.py ADMIN_TOKEN`).
+  `python -c "import secrets;print(secrets.token_urlsafe(32))"` -> put it in `.env` as `ADMIN_TOKEN=...`, then `python scripts/set_secret.py ADMIN_TOKEN --worker` (or paste into `PASTE_KEY_HERE.txt` and `python scripts/upload_key_file.py ADMIN_TOKEN`).
 - `GEMINI_API_KEY` is already stored on the Worker (free-tier key, project with no billing). Only needed locally for `wrangler dev`: `python scripts/upload_key_file.py GEMINI_API_KEY --dev`.
 - `.env`: copy `.env.example`, set `WORKER_URL` and `ADMIN_TOKEN`.
 

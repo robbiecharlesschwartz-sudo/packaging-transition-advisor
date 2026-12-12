@@ -68,7 +68,7 @@ export function StateMap({ selected, cited }: { selected: string[]; cited: Law[]
           {focusLaws.map((l) => (
             <li key={l.id}>
               <div className="font-medium">{l.title}</div>
-              <div className="text-sub">{l.status.replace(/_/g, ' ')}{l.enacted_date ? ` · enacted ${dateLabel(l.enacted_date)}` : ''}</div>
+              <div className="text-sub">{l.status.replace(/_/g, ' ')}{l.enacted_date ? ` | enacted ${dateLabel(l.enacted_date)}` : ''}</div>
               {l.key_date && <div>{dateLabel(l.key_date)}: {l.key_date_event} {citeOf.get(l.id) ? <Cites ns={[citeOf.get(l.id)!]} /> : null}</div>}
             </li>
           ))}
@@ -103,7 +103,7 @@ export function Timeline({ laws }: { laws: Law[] }) {
               <rect x={x(l.key_date!) - 4} y={26} width={8} height={8} fill={l.law_type === 'epr' ? 'rgb(var(--g1))' : 'rgb(var(--surface))'} stroke="rgb(var(--g1))" />
               <line x1={x(l.key_date!)} x2={x(l.key_date!)} y1={35} y2={58 + i * 26} stroke="rgb(var(--line))" />
               <text x={Math.min(x(l.key_date!) + 6, W - 330)} y={62 + i * 26} fontSize={12} fill="rgb(var(--ink))">
-                <tspan fontWeight={600}>{l.state} · {dateLabel(l.key_date)}</tspan> — {(l.key_date_event ?? '').slice(0, 70)}
+                <tspan fontWeight={600}>{l.state} | {dateLabel(l.key_date)}</tspan> - {(l.key_date_event ?? '').slice(0, 70)}
               </text>
             </g>
           ))}

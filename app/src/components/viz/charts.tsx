@@ -8,9 +8,9 @@ const C = { ink: 'rgb(var(--ink))', sub: 'rgb(var(--sub))', line: 'rgb(var(--lin
 const SERIES = ['rgb(var(--g1))', 'rgb(var(--g3))', 'rgb(var(--g2))', 'rgb(var(--g4))', 'rgb(var(--g2))', 'rgb(var(--g3))'];
 const tip = { contentStyle: { background: 'rgb(var(--surface))', border: '1px solid rgb(var(--strong))', borderRadius: 0, fontSize: 12, color: 'rgb(var(--ink))' } };
 
-/** Range bars (low–high per unit) for each option: the visual equivalent of the cost table's total line. */
+/** Range bars (low-high per unit) for each option: the visual equivalent of the cost table's total line. */
 export function CostRangeChart({ options }: { options: any[] }) {
-  const data = options.filter((o) => o.total_per_unit).map((o) => ({ name: o.label.replace('Current: ', 'Current · '), range: [o.total_per_unit.low, o.total_per_unit.high], current: o.is_current }));
+  const data = options.filter((o) => o.total_per_unit).map((o) => ({ name: o.label.replace('Current: ', 'Current | '), range: [o.total_per_unit.low, o.total_per_unit.high], current: o.is_current }));
   if (!data.length) return null;
   const lowest = [...data].sort((a, b) => a.range[1] - b.range[1])[0];
   return (
@@ -21,7 +21,7 @@ export function CostRangeChart({ options }: { options: any[] }) {
           <CartesianGrid horizontal={false} stroke={C.line} />
           <XAxis type="number" tickFormatter={(v) => usd(v)} stroke={C.sub} fontSize={11} label={{ value: 'USD per unit', position: 'insideBottom', offset: -2, fill: C.sub, fontSize: 11 }} />
           <YAxis type="category" dataKey="name" width={190} stroke={C.sub} fontSize={11} />
-          <Tooltip {...tip} formatter={(v: any) => (Array.isArray(v) ? `${usd(v[0])} – ${usd(v[1])}` : usd(v))} />
+          <Tooltip {...tip} formatter={(v: any) => (Array.isArray(v) ? `${usd(v[0])} to ${usd(v[1])}` : usd(v))} />
           <Bar dataKey="range" barSize={14}>
             {data.map((d, i) => <Cell key={i} fill={d.current ? 'rgb(var(--g4))' : 'rgb(var(--g1))'} stroke="rgb(var(--g1))" />)}
           </Bar>
@@ -36,7 +36,7 @@ export function CostStackChart({ options, states }: { options: any[]; states: st
   const mid = (r: any) => (r ? (r.low + r.high) / 2 : 0);
   const data = options.filter((o) => o.material_cost).map((o) => {
     const fees = states.map((s) => o.epr[s]).filter((e: any) => e && 'low' in e);
-    return { name: o.label.replace('Current: ', 'Current · '), material: mid(o.material_cost), epr: fees.length ? Math.max(...fees.map(mid)) : 0 };
+    return { name: o.label.replace('Current: ', 'Current | '), material: mid(o.material_cost), epr: fees.length ? Math.max(...fees.map(mid)) : 0 };
   });
   if (!data.length) return null;
   return (

@@ -36,7 +36,7 @@ def main() -> int:
                           headers={"Authorization": f"Bearer {os.environ['ADMIN_TOKEN']}"}, timeout=1500)
         r.raise_for_status()
         j = r.json()
-        lines = [f"# Baseline (no retrieval): {slug}", "", f"_Model: {j.get('model')} · same profile as the cited example · no documents, no citations, no verification_", ""]
+        lines = [f"# Baseline (no retrieval): {slug}", "", f"_Model: {j.get('model')} | same profile as the cited example | no documents, no citations, no verification_", ""]
         for s in j["data"].get("sections", []):
             lines += [f"## {s.get('title')}", "", str(s.get("text", "")).strip(), ""]
         (out_dir / f"{slug}.md").write_text("\n".join(lines), encoding="utf-8")
